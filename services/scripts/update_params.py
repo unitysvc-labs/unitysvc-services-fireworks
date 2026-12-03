@@ -8,6 +8,7 @@ Much simpler than the DataBuilder approach - just yield dicts with the data.
 Usage: python scripts/update_services_template.py
 """
 
+import json
 import os
 from decimal import Decimal, ROUND_HALF_UP
 import re
@@ -164,21 +165,32 @@ class FireworksModelSource:
             "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)",
         })
         self.fetcher = ModelDataFetcher()
-        # Models dropped because the pricing scrape came back empty.  Counted,
-        # not just printed, because it decides whether this run may deprecate:
-        # the rates are scraped out of a marketing page, so a timeout, a 404
-        # or a layout change all look exactly like a model that was retired.
-        self.skipped_no_pricing = 0
-        # Models dropped because the detail fetch failed.  Same reasoning: a
-        # timeout or a 5xx carries no information about the model, and
-        # writing it anyway turned qwen3-embedding-8b into a description-less
-        # draft (#125) -- ``state`` was missing, so ``listing_status`` fell to
-        # "draft", and ``description`` fell to "".
-        self.skipped_no_details = 0
+        # Committed param files, where a model whose price scrape or detail
+        # fetch failed is carried over from (see ``_carry_over``).
+        self.specs_dir = Path(__file__).parent.parent / "specs"
 
     def close(self) -> None:
         self.fetcher.close()
         self.session.close()
+
+    def _carry_over(self, short_name: str) -> dict | None:
+        """The committed parameters of a model this run could not refresh.
+
+        Deprecation is decided by what a run does NOT yield. A price is scraped
+        from a marketing page and a detail fetch can time out, so a failure
+        there says nothing about whether the model is still served, yet leaving
+        the model out would deprecate it. Yielding its committed parameters
+        keeps it, unchanged. The ``supportsServerless`` check runs first and
+        does not go through here: a model off the serverless menu is genuinely
+        gone and is left out, so it gets deprecated. A model never committed
+        has nothing to keep.
+        """
+        path = self.specs_dir / "fireworks" / f"{short_name}.json"
+        try:
+            parameters = json.loads(path.read_text())["parameters"]
+        except (OSError, ValueError, KeyError):
+            return None
+        return {**parameters, "service_name": f"fireworks/{short_name}", "provider_name": "fireworks"}
 
     def iter_models(self) -> Iterator[dict]:
         """
@@ -214,20 +226,24 @@ class FireworksModelSource:
                 print("  Skipped: not serverless")
                 continue
 
-            # Get detailed model info.  Skip (and mark the run incomplete) when
-            # it cannot be fetched: the committed file stays as it is, rather
-            # than being rewritten from an empty record.
+            # Get detailed model info.  When it cannot be fetched the committed
+            # file stays as it is (see ``_carry_over``), rather than being
+            # rewritten from an empty record.
             model_data = self._get_model_details(model_name)
             if model_data is None:
                 print("  Skipped: model details unavailable")
-                self.skipped_no_details += 1
+                carried = self._carry_over(short_name)
+                if carried:
+                    yield carried
                 continue
 
             # Extract pricing from web page
             pricing = self._extract_pricing(short_name)
             if not pricing:
                 print("  Skipped: No pricing found")
-                self.skipped_no_pricing += 1
+                carried = self._carry_over(short_name)
+                if carried:
+                    yield carried
                 continue
 
             # Determine service type
@@ -560,37 +576,19 @@ def main():
     # Get script directory for relative paths
     script_dir = Path(__file__).parent
 
-    # Drain the iterator before writing.  Deprecation (on by default since
-    # unitysvc-sellers 0.3.1) is decided by what is ABSENT from the run, and
-    # that verdict is only sound once we know nothing dropped out along the
-    # way — so the skip counters have to be final before the writer sees the
-    # models, which they are not while it is pulling a generator.
+    # Drain the iterator before writing: deprecation is decided by what is
+    # ABSENT from the run (unitysvc-sellers 0.3.1), so it must be complete.
+    # A model whose price or details failed to load is carried over from its
+    # committed file, not left out, so a flaky scrape cannot deprecate it and
+    # does not have to switch deprecation off for everyone else.
     try:
         contexts = list(source.iter_models())
     finally:
         source.close()
 
-    # A model that lost its `supportsServerless` flag is deliberately NOT an
-    # incomplete run: that flag is a fact the API states, so its absence
-    # really does mean the model left the serverless menu.  A missing price
-    # is the opposite — scraped from a web page, and absent whenever the
-    # scrape failed.
-    incomplete = []
-    if source.skipped_no_pricing:
-        incomplete.append(
-            f"{source.skipped_no_pricing} model(s) skipped for a failed pricing scrape"
-        )
-    if source.skipped_no_details:
-        incomplete.append(
-            f"{source.skipped_no_details} model(s) skipped for a failed detail fetch"
-        )
-    if incomplete:
-        print(f"Incomplete run ({'; '.join(incomplete)}) — skipping deprecation")
-
     stats = write_params_from_iterator(
         iterator=iter(contexts),
         output_dir=script_dir.parent / "specs",
-        deprecate_missing=not incomplete,
     )
     print(
         f"Wrote {stats['written']} service(s): {stats['new']} new, "
