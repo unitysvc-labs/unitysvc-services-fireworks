@@ -9,7 +9,8 @@
     "price_input": "0.081",
     "price_output": "0.345",
     "served_model": "gpt-oss-20b",
-    "service_name": "gpt-oss-20b/fireworks/gpt-oss-20b"
+    "service_name": "gpt-oss-20b/fireworks/gpt-oss-20b",
+    "status": "deprecated"
   },
   "template": "gpt-oss-20b"
 }

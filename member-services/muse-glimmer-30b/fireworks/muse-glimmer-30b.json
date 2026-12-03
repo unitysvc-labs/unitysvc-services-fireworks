@@ -9,7 +9,8 @@
     "price_input": "0.403",
     "price_output": "1.725",
     "served_model": "muse-glimmer-30b",
-    "service_name": "muse-glimmer-30b/fireworks/muse-glimmer-30b"
+    "service_name": "muse-glimmer-30b/fireworks/muse-glimmer-30b",
+    "status": "deprecated"
   },
   "template": "muse-glimmer-30b"
 }
