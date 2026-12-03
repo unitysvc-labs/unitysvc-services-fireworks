@@ -9,7 +9,8 @@
     "price_input": "0.161",
     "price_output": "0.322",
     "served_model": "deepseek-v4-flash",
-    "service_name": "deepseek-v4-flash/fireworks/deepseek-v4-flash"
+    "service_name": "deepseek-v4-flash/fireworks/deepseek-v4-flash",
+    "status": "deprecated"
   },
   "template": "deepseek-v4-flash"
 }

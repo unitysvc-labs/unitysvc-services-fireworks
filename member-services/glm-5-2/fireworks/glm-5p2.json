@@ -9,7 +9,8 @@
     "price_input": "1.61",
     "price_output": "5.06",
     "served_model": "glm-5.2",
-    "service_name": "glm-5-2/fireworks/glm-5p2"
+    "service_name": "glm-5-2/fireworks/glm-5p2",
+    "status": "deprecated"
   },
   "template": "glm-5-2"
 }

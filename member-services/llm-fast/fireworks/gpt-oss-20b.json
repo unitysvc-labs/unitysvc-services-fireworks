@@ -9,7 +9,8 @@
     "price_input": "0.081",
     "price_output": "0.345",
     "served_model": "gpt-oss-20b",
-    "service_name": "llm-fast/fireworks/gpt-oss-20b"
+    "service_name": "llm-fast/fireworks/gpt-oss-20b",
+    "status": "deprecated"
   },
   "template": "llm-fast"
 }

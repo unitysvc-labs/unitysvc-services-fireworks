@@ -9,7 +9,8 @@
     "price_input": "1.093",
     "price_output": "4.6",
     "served_model": "kimi-k2.7-code",
-    "service_name": "kimi-k2-7-code/fireworks/kimi-k2p7-code"
+    "service_name": "kimi-k2-7-code/fireworks/kimi-k2p7-code",
+    "status": "deprecated"
   },
   "template": "kimi-k2-7-code"
 }
