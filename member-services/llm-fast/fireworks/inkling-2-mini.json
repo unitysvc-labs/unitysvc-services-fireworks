@@ -1,0 +1,15 @@
+{
+  "parameters": {
+    "api_base_url": "https://api.fireworks.ai/inference/v1",
+    "api_key_secret": "FIREWORKS_API_KEY",
+    "context_length": 1048576,
+    "model": "inkling-2-mini",
+    "payout_input": "0.15",
+    "payout_output": "0.50",
+    "price_input": "0.173",
+    "price_output": "0.575",
+    "served_model": "inkling-2-mini",
+    "service_name": "llm-fast/fireworks/inkling-2-mini"
+  },
+  "template": "llm-fast"
+}
