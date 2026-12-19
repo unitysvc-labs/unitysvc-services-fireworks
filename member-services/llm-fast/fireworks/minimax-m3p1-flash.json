@@ -9,7 +9,7 @@
     "price_input": "0.173",
     "price_output": "0.69",
     "served_model": "minimax-m3p1-flash",
-    "service_name": "llm-balanced/fireworks/minimax-m3p1-flash"
+    "service_name": "llm-fast/fireworks/minimax-m3p1-flash"
   },
-  "template": "llm-balanced"
+  "template": "llm-fast"
 }
