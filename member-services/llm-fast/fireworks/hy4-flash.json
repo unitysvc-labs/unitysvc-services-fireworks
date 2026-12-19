@@ -1,0 +1,15 @@
+{
+  "parameters": {
+    "api_base_url": "https://api.fireworks.ai/inference/v1",
+    "api_key_secret": "FIREWORKS_API_KEY",
+    "context_length": 524288,
+    "model": "hy4-flash",
+    "payout_input": "0.07",
+    "payout_output": "0.281",
+    "price_input": "0.081",
+    "price_output": "0.323",
+    "served_model": "hy4-flash",
+    "service_name": "llm-fast/fireworks/hy4-flash"
+  },
+  "template": "llm-fast"
+}

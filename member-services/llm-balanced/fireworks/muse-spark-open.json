@@ -1,0 +1,15 @@
+{
+  "parameters": {
+    "api_base_url": "https://api.fireworks.ai/inference/v1",
+    "api_key_secret": "FIREWORKS_API_KEY",
+    "context_length": 1048576,
+    "model": "muse-spark-open",
+    "payout_input": "1.25",
+    "payout_output": "4.25",
+    "price_input": "1.438",
+    "price_output": "4.888",
+    "served_model": "muse-spark-open",
+    "service_name": "llm-balanced/fireworks/muse-spark-open"
+  },
+  "template": "llm-balanced"
+}

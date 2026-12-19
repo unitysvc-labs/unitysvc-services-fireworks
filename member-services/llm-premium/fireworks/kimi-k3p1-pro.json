@@ -1,0 +1,15 @@
+{
+  "parameters": {
+    "api_base_url": "https://api.fireworks.ai/inference/v1",
+    "api_key_secret": "FIREWORKS_API_KEY",
+    "context_length": 1048576,
+    "model": "kimi-k3p1-pro",
+    "payout_input": "2.00",
+    "payout_output": "10.00",
+    "price_input": "2.3",
+    "price_output": "11.5",
+    "served_model": "kimi-k3p1-pro",
+    "service_name": "llm-premium/fireworks/kimi-k3p1-pro"
+  },
+  "template": "llm-premium"
+}

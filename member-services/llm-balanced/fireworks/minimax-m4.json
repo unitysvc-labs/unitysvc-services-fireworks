@@ -1,0 +1,15 @@
+{
+  "parameters": {
+    "api_base_url": "https://api.fireworks.ai/inference/v1",
+    "api_key_secret": "FIREWORKS_API_KEY",
+    "context_length": 1048576,
+    "model": "minimax-m4",
+    "payout_input": "0.80",
+    "payout_output": "3.10",
+    "price_input": "0.92",
+    "price_output": "3.565",
+    "served_model": "minimax-m4",
+    "service_name": "llm-balanced/fireworks/minimax-m4"
+  },
+  "template": "llm-balanced"
+}
