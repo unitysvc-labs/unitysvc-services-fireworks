@@ -1,0 +1,15 @@
+{
+  "parameters": {
+    "api_base_url": "https://api.fireworks.ai/inference/v1",
+    "api_key_secret": "FIREWORKS_API_KEY",
+    "context_length": 262144,
+    "model": "qwen4-max",
+    "payout_input": "1.50",
+    "payout_output": "4.50",
+    "price_input": "1.725",
+    "price_output": "5.175",
+    "served_model": "qwen4-max",
+    "service_name": "llm-premium/fireworks/qwen4-max"
+  },
+  "template": "llm-premium"
+}
