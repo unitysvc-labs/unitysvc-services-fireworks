@@ -58,12 +58,14 @@
       unit is then the only split point. #}
 {%- set _p = list_price or payout_price %}
 {%- set _byok_note = ' | Free on the byok channel - your own key pays Fireworks AI directly. The managed channel bills UnitySVC at the listed rate.' %}
-{%- if _p.input and _p.output %}
-{%- set _rates = ('$' ~ _p.input ~ '/$' ~ _p.cached_input ~ '/$' ~ _p.output) if _p.cached_input else ('$' ~ _p.input ~ '/$' ~ _p.output) %}
-{%- set _unit = '1M in/cached/out tokens' if _p.cached_input else '1M input/output tokens' %}
+{%- set _cell = '' %}
+{%- set _managed = '' %}
+{%- if _p.input | default(none) and _p.output | default(none) %}
+{%- set _rates = ('$' ~ _p.input ~ '/$' ~ _p.cached_input ~ '/$' ~ _p.output) if _p.cached_input | default(none) else ('$' ~ _p.input ~ '/$' ~ _p.output) %}
+{%- set _unit = '1M in/cached/out tokens' if _p.cached_input | default(none) else '1M input/output tokens' %}
 {%- set _cell = 'Free - ' ~ _rates ~ ' / ' ~ _unit ~ _byok_note %}
 {%- set _managed = _rates ~ ' / ' ~ _unit %}
-{%- elif _p.price %}
+{%- elif _p.price | default(none) %}
 {%- set _cell = 'Free - $' ~ _p.price ~ ' / 1M tokens' ~ _byok_note %}
 {%- set _managed = '$' ~ _p.price ~ ' / 1M tokens' %}
 {%- endif %}
@@ -79,7 +81,7 @@
         "price": "0",
         "type": "constant"
       },
-      "managed": {{ dict(_p, description=_managed) | tojson if _managed else payout_price | tojson }}
+      "managed": {{ _p | merge({"description": _managed}) | tojson if _managed else payout_price | tojson }}
     }
   },
 {%- endif %}
@@ -168,7 +170,7 @@
       "capabilities": ["chat"],
       "formats": ["openai", "anthropic"],
       "upstream_dialect": "openai",
-{%- if details and details.get('supportsTools') %}
+{%- if details.supportsTools | default(false) %}
       "tools": true,
 {%- endif %}
       "sleep": 5

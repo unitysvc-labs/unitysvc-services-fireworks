@@ -52,5 +52,6 @@
     },
     "service_type": "embedding",
     "status": "ready"
-  }
+  },
+  "template": "embedding"
 }

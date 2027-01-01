@@ -1,0 +1,96 @@
+{
+  "properties": {
+    "capabilities": {
+      "default": [],
+      "type": "array"
+    },
+    "description": {
+      "default": "",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "details": {
+      "default": {
+        "context_length": null,
+        "parameter_count": null
+      },
+      "type": "object"
+    },
+    "display_name": {
+      "default": "Kimi K3",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "is_flux": {
+      "default": false,
+      "type": "boolean"
+    },
+    "list_price": {
+      "default": {
+        "cached_input": "0.345",
+        "description": "$3.45/$0.345/$17.25 / 1M in/cached/out tokens",
+        "input": "3.45",
+        "output": "17.25",
+        "type": "one_million_tokens"
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "listing_status": {
+      "default": "ready",
+      "type": "string"
+    },
+    "model": {
+      "default": "kimi-k3",
+      "type": "string"
+    },
+    "model_name": {
+      "default": "accounts/fireworks/models/kimi-k3",
+      "type": "string"
+    },
+    "offering_name": {
+      "default": "accounts/fireworks/models/kimi-k3",
+      "type": "string"
+    },
+    "payout_price": {
+      "default": {
+        "cached_input": "0.30",
+        "description": "Pricing Per 1M Tokens (input/cached input/output): $3.00 / $0.30 / $15.00",
+        "input": "3.00",
+        "output": "15.00",
+        "reference": "https://fireworks.ai/models/fireworks/kimi-k3",
+        "type": "one_million_tokens"
+      },
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "provider_name": {
+      "default": "fireworks",
+      "type": "string"
+    },
+    "service_name": {
+      "default": "fireworks/kimi-k3",
+      "type": "string"
+    },
+    "service_type": {
+      "default": "llm",
+      "enum": [
+        "llm"
+      ],
+      "type": "string"
+    },
+    "status": {
+      "default": "ready",
+      "type": "string"
+    }
+  },
+  "type": "object"
+}
