@@ -593,14 +593,14 @@ def main():
     )
 
     # A template produces one service_type, so embedding and image services
-    # name their own template (templates/<service_type>/); chat models use
+    # name their own template (templates/fireworks-<service_type>/); chat models use
     # templates/.
     for context in contexts:
         if context["service_type"] not in ("embedding", "image_generation"):
             continue
         path = script_dir.parent / "specs" / f"{context['service_name']}.json"
         data = json.loads(path.read_text())
-        data["template"] = context["service_type"]
+        data["template"] = f"fireworks-{context['service_type']}"
         path.write_text(dump_canonical_json(data))
 
     print(
