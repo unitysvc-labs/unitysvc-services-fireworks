@@ -592,14 +592,15 @@ def main():
         output_dir=script_dir.parent / "specs",
     )
 
-    # A template produces one service_type, so embedding services name their
-    # own template (templates/embedding/); chat models use templates/.
+    # A template produces one service_type, so embedding and image services
+    # name their own template (templates/<service_type>/); chat models use
+    # templates/.
     for context in contexts:
-        if context["service_type"] != "embedding":
+        if context["service_type"] not in ("embedding", "image_generation"):
             continue
         path = script_dir.parent / "specs" / f"{context['service_name']}.json"
         data = json.loads(path.read_text())
-        data["template"] = "embedding"
+        data["template"] = context["service_type"]
         path.write_text(dump_canonical_json(data))
 
     print(
