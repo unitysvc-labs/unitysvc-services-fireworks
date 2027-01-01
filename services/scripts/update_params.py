@@ -23,6 +23,7 @@ from bs4 import BeautifulSoup
 # Will be provided by unitysvc_sellers
 from unitysvc_sellers.model_data import ModelDataFetcher, ModelDataLookup
 from unitysvc_sellers.params_render import write_params_from_iterator
+from unitysvc_sellers.utils import dump_canonical_json
 
 
 def _as_positive_int(value) -> int | None:
@@ -590,6 +591,18 @@ def main():
         iterator=iter(contexts),
         output_dir=script_dir.parent / "specs",
     )
+
+    # A template produces one service_type, so embedding and image services
+    # name their own template (templates/fireworks-<service_type>/); chat models use
+    # templates/.
+    for context in contexts:
+        if context["service_type"] not in ("embedding", "image_generation"):
+            continue
+        path = script_dir.parent / "specs" / f"{context['service_name']}.json"
+        data = json.loads(path.read_text())
+        data["template"] = f"fireworks-{context['service_type']}"
+        path.write_text(dump_canonical_json(data))
+
     print(
         f"Wrote {stats['written']} service(s): {stats['new']} new, "
         f"{stats['deprecated']} deprecated, {stats['preserved']} value(s) "
